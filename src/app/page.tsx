@@ -1,11 +1,110 @@
-export default function Home() {
-  return (
-    <main className="flex flex-1 flex-col items-center justify-center px-6">
-      <h1 className="text-4xl font-bold tracking-tight">OrderFlow</h1>
+import { Suspense } from "react";
 
-      <p className="mt-4 text-center text-zinc-500">
-        Reliable order processing and workflow orchestration.
-      </p>
+import { dashboardService } from "@/features/dashboard/dashboard.service";
+import { DashboardStats } from "@/features/dashboard/components/dashboard-stats";
+import { RecentOrders } from "@/features/dashboard/components/recent-orders";
+
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+
+export default function DashboardPage() {
+  return (
+    <Suspense
+      fallback={
+        <p className="p-10 text-sm text-muted-foreground">
+          Loading dashboard...
+        </p>
+      }
+    >
+      <DashboardContent />
+    </Suspense>
+  );
+}
+
+async function DashboardContent() {
+  const { stats, recentOrders, notifications, reports } =
+    await dashboardService.getOverview();
+
+  return (
+    <main className="min-h-screen bg-background">
+      <div className="mx-auto max-w-7xl space-y-8 px-4 py-10 sm:px-6">
+        <header className="space-y-2">
+          <p className="text-sm font-medium text-muted-foreground">OrderFlow</p>
+
+          <h1 className="text-3xl font-semibold tracking-tight">Dashboard</h1>
+
+          <p className="text-sm text-muted-foreground">
+            Monitor orders, revenue and workflow activity.
+          </p>
+        </header>
+
+        <DashboardStats stats={stats} />
+
+        <RecentOrders orders={recentOrders} />
+
+        <section className="grid gap-6 lg:grid-cols-2">
+          <Card>
+            <CardHeader>
+              <CardTitle>Notifications</CardTitle>
+            </CardHeader>
+
+            <CardContent className="space-y-4">
+              {notifications.length === 0 ? (
+                <p className="text-sm text-muted-foreground">
+                  No notifications yet.
+                </p>
+              ) : (
+                notifications.map((notification) => (
+                  <div
+                    key={notification.id}
+                    className="border-b pb-3 last:border-0"
+                  >
+                    <p className="text-sm font-medium">
+                      {notification.message}
+                    </p>
+
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      {notification.createdAt.toISOString()}
+                    </p>
+                  </div>
+                ))
+              )}
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Daily Reports</CardTitle>
+            </CardHeader>
+
+            <CardContent className="space-y-4">
+              {reports.length === 0 ? (
+                <p className="text-sm text-muted-foreground">
+                  No reports generated yet.
+                </p>
+              ) : (
+                reports.map((report) => (
+                  <div
+                    key={report.id}
+                    className="flex items-center justify-between border-b pb-3 last:border-0"
+                  >
+                    <div>
+                      <p className="text-sm font-medium">{report.reportDate}</p>
+
+                      <p className="text-xs text-muted-foreground">
+                        {report.completedOrders} completed orders
+                      </p>
+                    </div>
+
+                    <p className="font-semibold">
+                      ${(report.revenueCents / 100).toFixed(2)}
+                    </p>
+                  </div>
+                ))
+              )}
+            </CardContent>
+          </Card>
+        </section>
+      </div>
     </main>
   );
 }

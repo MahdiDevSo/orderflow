@@ -6,6 +6,9 @@ import {
   integer,
   timestamp,
   check,
+  text,
+  date,
+  bigint,
 } from "drizzle-orm/pg-core";
 import { sql } from "drizzle-orm";
 
@@ -106,3 +109,47 @@ export const payments = pgTable(
   },
   (table) => [check("payment_amount_check", sql`${table.amountCents} > 0`)],
 );
+
+export const notifications = pgTable("notifications", {
+  id: uuid("id").defaultRandom().primaryKey(),
+
+  orderId: uuid("order_id")
+    .references(() => orders.id)
+    .notNull(),
+
+  type: varchar("type", { length: 50 }).notNull(),
+
+  message: text("message").notNull(),
+
+  dedupeKey: varchar("dedupe_key", {
+    length: 150,
+  })
+    .notNull()
+    .unique(),
+
+  createdAt: timestamp("created_at", {
+    withTimezone: true,
+  })
+    .defaultNow()
+    .notNull(),
+});
+
+export const dailyReports = pgTable("daily_reports", {
+  id: uuid("id").defaultRandom().primaryKey(),
+
+  reportDate: date("report_date").notNull().unique(),
+
+  totalOrders: integer("total_orders").notNull(),
+
+  completedOrders: integer("completed_orders").notNull(),
+
+  revenueCents: bigint("revenue_cents", {
+    mode: "number",
+  }).notNull(),
+
+  generatedAt: timestamp("generated_at", {
+    withTimezone: true,
+  })
+    .defaultNow()
+    .notNull(),
+});
