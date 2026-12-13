@@ -4,7 +4,7 @@
 @import "../styles/tokens.css";
 @import "../styles/typography.css";
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:where(.dark, .dark *));
 
 /* Tailwind theme mapping */
 @theme inline {
