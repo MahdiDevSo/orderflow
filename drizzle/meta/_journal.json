@@ -8,6 +8,13 @@
       "when": 1797065679467,
       "tag": "0000_silent_paibok",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797160937539,
+      "tag": "0001_salty_shooting_star",
+      "breakpoints": true
     }
   ]
 }

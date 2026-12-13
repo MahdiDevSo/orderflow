@@ -6,18 +6,24 @@ import { orders, payments } from "@/db/schema";
 import { inngest } from "../client";
 import { paymentRequested } from "../events";
 
+import { notificationService } from "@/features/notifications/notification.service";
+
 export const paymentReminder = inngest.createFunction(
   {
     id: "payment-reminder",
     triggers: [paymentRequested],
     retries: 2,
+    concurrency: {
+      limit: 3,
+    },
+    idempotency: "event.data.orderId",
   },
   async ({ event, step }) => {
     const { orderId } = event.data;
 
     await step.sleep("wait-before-reminder", "30s");
 
-    const result = await step.run("check-payment-status", async () => {
+    return step.run("create-payment-reminder", async () => {
       const [order] = await db
         .select()
         .from(orders)
@@ -38,15 +44,11 @@ export const paymentReminder = inngest.createFunction(
         };
       }
 
-      console.log(`Payment reminder for order ${orderId}`);
-
-      return {
+      return notificationService.create({
         orderId,
-        status: "reminder-generated",
-        message: "Please complete your payment",
-      };
+        type: "PAYMENT_REMINDER",
+        message: "Please complete your payment.",
+      });
     });
-
-    return result;
   },
 );
