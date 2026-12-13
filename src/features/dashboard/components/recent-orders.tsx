@@ -1,6 +1,6 @@
-import type { orders } from "@/db/schema";
+import Link from "next/link";
 
-import { Badge } from "@/components/ui/badge";
+import type { orders } from "@/db/schema";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
@@ -13,67 +13,66 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
-type RecentOrdersProps = {
-  orders: (typeof orders.$inferSelect)[];
-};
+import { StatusBadge } from "@/components/shared/status-badge";
+import { EmptyState } from "@/components/shared/empty-state";
+import { formatCurrency } from "@/lib/format";
 
-export function RecentOrders({ orders }: RecentOrdersProps) {
+type Order = typeof orders.$inferSelect;
+
+export function RecentOrders({ orders }: { orders: Order[] }) {
   return (
-    <Card>
-      <CardHeader>
+    <Card className="min-w-0 shadow-card">
+      <CardHeader className="flex flex-row items-center justify-between">
         <CardTitle>Recent Orders</CardTitle>
+
+        <Link
+          href="/orders"
+          className="text-sm font-medium text-primary hover:underline"
+        >
+          View all
+        </Link>
       </CardHeader>
 
       <CardContent>
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Order ID</TableHead>
-              <TableHead>Customer</TableHead>
-              <TableHead>Total</TableHead>
-              <TableHead>Status</TableHead>
-            </TableRow>
-          </TableHeader>
-
-          <TableBody>
-            {orders.length === 0 ? (
-              <TableRow>
-                <TableCell
-                  colSpan={4}
-                  className="py-8 text-center text-muted-foreground"
-                >
-                  No orders found.
-                </TableCell>
-              </TableRow>
-            ) : (
-              orders.map((order) => (
-                <TableRow key={order.id}>
-                  <TableCell className="font-mono text-xs">
-                    {order.id.slice(0, 8)}
-                  </TableCell>
-
-                  <TableCell>{order.customerEmail}</TableCell>
-
-                  <TableCell>${(order.totalCents / 100).toFixed(2)}</TableCell>
-
-                  <TableCell>
-                    <Badge
-                      variant={
-                        order.status === "FAILED"
-                          ? "destructive"
-                          : order.status === "COMPLETED"
-                            ? "default"
-                            : "secondary"
-                      }
-                    >
-                      {order.status.replaceAll("_", " ")}
-                    </Badge>
-                  </TableCell>
+        {orders.length === 0 ? (
+          <EmptyState
+            title="No orders yet"
+            description="Create your first order to start processing."
+          />
+        ) : (
+          <div className="overflow-x-auto">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Order</TableHead>
+                  <TableHead>Customer</TableHead>
+                  <TableHead>Total</TableHead>
+                  <TableHead>Status</TableHead>
                 </TableRow>
-              ))
-            )}
-          </TableBody>
-        </Table>
+              </TableHeader>
+
+              <TableBody>
+                {orders.map((order) => (
+                  <TableRow key={order.id}>
+                    <TableCell className="font-mono text-xs">
+                      {order.id.slice(0, 8)}
+                    </TableCell>
+
+                    <TableCell>{order.customerEmail}</TableCell>
+
+                    <TableCell className="tabular-nums">
+                      {formatCurrency(order.totalCents)}
+                    </TableCell>
+
+                    <TableCell>
+                      <StatusBadge status={order.status} />
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
+        )}
       </CardContent>
     </Card>
   );

@@ -1,9 +1,17 @@
-import { and, gte, lt, sql } from "drizzle-orm";
+import { and, desc, gte, lt, sql } from "drizzle-orm";
 
 import { db } from "@/db";
 import { orders, dailyReports } from "@/db/schema";
 
 export const reportService = {
+  async findRecent(limit = 30) {
+    return db
+      .select()
+      .from(dailyReports)
+      .orderBy(desc(dailyReports.reportDate))
+      .limit(limit);
+  },
+
   async generateDaily(reportDate: string) {
     // Somalia uses UTC+3.
     const start = new Date(`${reportDate}T00:00:00+03:00`);
