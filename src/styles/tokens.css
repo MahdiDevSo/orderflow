@@ -110,9 +110,12 @@
   --elevation-card: 0 1px 2px rgb(0 18 51 / 0.05);
 }
 
-/* Dark theme */
+/* ==================================================
+   Dark Theme
+   ================================================== */
 
 .dark {
+  /* Core surfaces */
   --background: #001233;
   --foreground: #f8fafc;
 
@@ -122,20 +125,24 @@
   --popover: #001845;
   --popover-foreground: var(--foreground);
 
-  /* Brighter blue for dark surfaces */
+  /* Primary actions */
   --primary: #60a5fa;
   --primary-foreground: #001233;
   --primary-hover: #93c5fd;
 
+  /* Secondary actions */
   --secondary: #002855;
   --secondary-foreground: #e2e8f0;
 
+  /* Muted surfaces */
   --muted: #002855;
   --muted-foreground: #cbd5e1;
 
+  /* Accent surfaces */
   --accent: #023e7d;
   --accent-foreground: #f8fafc;
 
+  /* Semantic status colors */
   --success: #4ade80;
   --success-foreground: #052e16;
   --success-soft: #14532d;
@@ -152,16 +159,19 @@
   --info-foreground: #001233;
   --info-soft: #1e3a8a;
 
+  /* Borders and focus */
   --border: #33415c;
   --input: #7d8597;
   --ring: #93c5fd;
 
+  /* Charts */
   --chart-1: #60a5fa;
   --chart-2: #a5b4fc;
   --chart-3: #4ade80;
   --chart-4: #fbbf24;
   --chart-5: #cbd5e1;
 
+  /* Sidebar */
   --sidebar: #001233;
   --sidebar-foreground: #f8fafc;
 
@@ -174,5 +184,6 @@
   --sidebar-border: #33415c;
   --sidebar-ring: #93c5fd;
 
+  /* Shadows */
   --elevation-card: 0 1px 3px rgb(0 0 0 / 0.2);
 }
