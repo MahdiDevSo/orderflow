@@ -20,19 +20,18 @@ export const metadata: Metadata = {
     default: "OrderFlow",
     template: "%s | OrderFlow",
   },
-  description: "Reliable order processing and workflow orchestration.",
+  description: "Reliable order processing and workflow management.",
   applicationName: "OrderFlow",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full`}
-    >
-      <body className="min-h-screen bg-background font-sans text-foreground antialiased">
-        {children}
-      </body>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }
