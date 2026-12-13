@@ -40,11 +40,12 @@ export async function POST(request: Request) {
     const order = await orderService.create(parsed.data);
 
     try {
-      await inngest.send(
-        orderCreated.create({
+      await inngest.send({
+        ...orderCreated.create({
           orderId: order.id,
         }),
-      );
+        id: `order-created-${order.id}`,
+      });
     } catch (error) {
       console.error("Order event publishing failed", {
         orderId: order.id,
