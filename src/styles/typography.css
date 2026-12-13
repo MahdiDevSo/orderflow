@@ -1,0 +1,32 @@
+/* OrderFlow typography utilities */
+
+@utility page-title {
+  @apply text-2xl font-semibold tracking-tight
+    text-foreground sm:text-3xl;
+}
+
+@utility section-title {
+  @apply text-xl font-semibold tracking-tight
+    text-foreground;
+}
+
+@utility card-title {
+  @apply text-base font-medium text-foreground;
+}
+
+@utility body-text {
+  @apply text-sm leading-relaxed text-foreground;
+}
+
+@utility text-description {
+  @apply text-sm leading-relaxed text-muted-foreground;
+}
+
+@utility text-metadata {
+  @apply text-xs text-muted-foreground;
+}
+
+@utility metric-value {
+  @apply text-2xl font-semibold tracking-tight
+    tabular-nums text-foreground sm:text-3xl;
+}
